@@ -17,11 +17,36 @@ public class CrearPersona extends HttpServlet {
     }
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		response.getWriter().append("Served at: ").append(request.getContextPath());
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		doGet(request, response);
+		//1.- Obtengo parametros (si me los envia)
+		String cedula = request.getParameter("cedula");
+		String nombre = request.getParameter("nombre");
+		String apellido = request.getParameter("apellido");
+		
+		//Formo a la persona
+        Persona personaNueva = new Persona(null, cedula, nombre, apellido);
+		
+		
+		//2.- Hablo con el modelo para obtener datos (si los necesito)
+		PersonaDAO dao = new PersonaDAO();
+
+        try {
+            boolean creado = dao.crear(personaNueva);
+
+            if (creado) {
+        		//3.- Envio los datos a la vista
+                response.sendRedirect(
+                        request.getContextPath() + "/listar"
+                );
+            } else {
+                response.sendError(500, "No se pudo crear la persona");
+            }
+
+        } catch (SQLException e) {
+            throw new ServletException("Error al crear la persona", e);
+        }
 	}
 
 }

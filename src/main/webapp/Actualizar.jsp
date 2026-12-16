@@ -7,7 +7,7 @@
 <title>Insert title here</title>
 </head>
 <body>
-<h1>Gestioon de usuarios actualizar</h1>
+<h1>Gestion de usuarios actualizar</h1>
 
 <form method="POST" action="ActualizarPersona">
 

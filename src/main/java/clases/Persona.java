@@ -99,7 +99,9 @@ public class Persona implements Serializable {
 	}
 
 	public static void crear(Persona p) {
-
+		
+		
+		
 	}
 
 	public static void eliminar(Integer id) {

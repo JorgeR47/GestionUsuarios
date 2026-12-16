@@ -12,7 +12,7 @@
 <body>
 	<h1>Gesion Usuarios</h1>
 
-	<a href="CrearPersona"> Nueva Persona</a>
+	<a href="crear.jsp"> Nueva Persona</a>
 	<table border="1">
 
 		<thead>

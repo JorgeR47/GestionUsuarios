@@ -11,7 +11,7 @@ public class Conexion {
             + "?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8";
 
     private static final String USUARIO = "root";
-    private static final String CONTRASENA = "123456";
+    private static final String CONTRASENA = "";
 
     public static Connection obtenerConexion() throws SQLException {
         try {
