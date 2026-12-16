@@ -36,7 +36,7 @@ public class ActualizarPersona extends HttpServlet {
 
 			// 3. Envío los datos a la vista
 			request.setAttribute("persona", persona);
-			request.getRequestDispatcher("Actualizar.jsp").forward(request, response);
+			request.getRequestDispatcher("actualizar.jsp").forward(request, response);
 
 		} catch (SQLException e) {
 			throw new ServletException("Error al buscar la persona en MySQL", e);
