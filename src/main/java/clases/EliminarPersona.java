@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.sql.SQLException;
 
 @WebServlet("/EliminarPersona")
 public class EliminarPersona extends HttpServlet {
@@ -23,12 +24,17 @@ public class EliminarPersona extends HttpServlet {
 
 		Integer id = Integer.parseInt(request.getParameter("id"));
 
-		// segundo, hablo coiin el modelo para obtener datos, si los necesito
+		try {
+			// 2. Hablo con el DAO para eliminar en MySQL
+			PersonaDAO personaDAO = new PersonaDAO();
+			personaDAO.eliminar(id);
 
-		Persona.eliminar(id);
+			// 3. Regreso al listado
+			response.sendRedirect("listar");
 
-		// tercero, envio los datos a la vista
-		response.sendRedirect("listar");
+		} catch (SQLException e) {
+			throw new ServletException("Error al eliminar la persona en MySQL", e);
+		}
 
 	}
 

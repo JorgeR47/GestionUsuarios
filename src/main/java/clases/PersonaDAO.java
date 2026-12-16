@@ -17,6 +17,12 @@ public class PersonaDAO {
     
     private static final String SQL_ACTUALIZAR =
             "UPDATE Persona SET cedula = ?, nombre = ?, apellido = ? WHERE id = ?";
+    
+    private static final String SQL_CREAR =
+            "INSERT INTO Persona (cedula, nombre, apellido) VALUES (?, ?, ?)";
+
+    private static final String SQL_ELIMINAR =
+            "DELETE FROM Persona WHERE id = ?";
 
     public List<Persona> listar() throws SQLException {
         List<Persona> personas = new ArrayList<>();
@@ -73,4 +79,28 @@ public class PersonaDAO {
             return sentencia.executeUpdate() > 0;
         }
     }
+    
+    public boolean crear(Persona persona) throws SQLException {
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(SQL_CREAR)) {
+
+            sentencia.setString(1, persona.getCedula());
+            sentencia.setString(2, persona.getNombre());
+            sentencia.setString(3, persona.getApellido());
+
+            return sentencia.executeUpdate() > 0;
+        }
+    }
+
+    public boolean eliminar(Integer id) throws SQLException {
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(SQL_ELIMINAR)) {
+
+            sentencia.setInt(1, id);
+
+            return sentencia.executeUpdate() > 0;
+        }
+    }
+    
+    
 }
