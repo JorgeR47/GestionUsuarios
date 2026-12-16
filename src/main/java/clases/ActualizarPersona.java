@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
+import java.sql.SQLException;
 
 @WebServlet("/ActualizarPersona")
 public class ActualizarPersona extends HttpServlet {
@@ -18,40 +19,52 @@ public class ActualizarPersona extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// primer paso obtener parametros si son enviados
 
+		// 1. Obtengo el parámetro
 		Integer id = Integer.parseInt(request.getParameter("id"));
 
-		// segundo, hablo coiin el modelo para obtener datos, si los necesito
+		try {
+			// 2. Hablo con el DAO para traer la persona desde MySQL
+			PersonaDAO personaDAO = new PersonaDAO();
+			Persona persona = personaDAO.buscarPorId(id);
 
-		Persona enviada = Persona.getById(id);
+			// Si nadie tiene ese id, regreso a la lista
+			if (persona == null) {
+				response.sendRedirect("listar");
+				return;
+			}
 
-		Persona.update(enviada);
+			// 3. Envío los datos a la vista
+			request.setAttribute("persona", persona);
+			request.getRequestDispatcher("Actualizar.jsp").forward(request, response);
 
-		// tercero, envio los datos a la vista
-		request.setAttribute("persona", enviada);
-		request.getRequestDispatcher("actualizar.jsp").forward(request, response);
-
+		} catch (SQLException e) {
+			throw new ServletException("Error al buscar la persona en MySQL", e);
+		}
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
-		// primer paso obtener parametros si son enviados
-
+		// 1. Obtengo los parámetros del formulario
 		Integer id = Integer.parseInt(request.getParameter("id"));
 		String cedula = request.getParameter("cedula");
 		String nombre = request.getParameter("nombre");
 		String apellido = request.getParameter("apellido");
 
-		// segundo, hablo coiin el modelo para obtener datos, si los necesito
+		Persona persona = new Persona(id, cedula, nombre, apellido);
 
-		Persona actualizar = new Persona(id, cedula, nombre, apellido);
-		Persona.update(actualizar);
+		try {
+			// 2. Hablo con el DAO para guardar en MySQL
+			PersonaDAO personaDAO = new PersonaDAO();
+			personaDAO.actualizar(persona);
 
-		// tercero, envio los datos a la vista
-		response.sendRedirect("listar");
+			// 3. Regreso a la lista
+			response.sendRedirect("listar");
 
+		} catch (SQLException e) {
+			throw new ServletException("Error al actualizar la persona en MySQL", e);
+		}
 	}
 
 }

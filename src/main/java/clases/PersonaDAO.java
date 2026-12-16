@@ -11,6 +11,12 @@ public class PersonaDAO {
 
     private static final String SQL_LISTAR =
             "SELECT id, cedula, nombre, apellido FROM Persona ORDER BY id";
+    
+    private static final String SQL_BUSCAR_POR_ID =
+            "SELECT id, cedula, nombre, apellido FROM Persona WHERE id = ?";
+    
+    private static final String SQL_ACTUALIZAR =
+            "UPDATE Persona SET cedula = ?, nombre = ?, apellido = ? WHERE id = ?";
 
     public List<Persona> listar() throws SQLException {
         List<Persona> personas = new ArrayList<>();
@@ -32,5 +38,39 @@ public class PersonaDAO {
         }
 
         return personas;
+    }
+    
+    public Persona buscarPorId(Integer id) throws SQLException {
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(SQL_BUSCAR_POR_ID)) {
+
+            sentencia.setInt(1, id);
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                if (resultado.next()) {
+                    return new Persona(
+                            resultado.getInt("id"),
+                            resultado.getString("cedula"),
+                            resultado.getString("nombre"),
+                            resultado.getString("apellido")
+                    );
+                }
+            }
+        }
+
+        return null;
+    }
+    
+    public boolean actualizar(Persona persona) throws SQLException {
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(SQL_ACTUALIZAR)) {
+
+            sentencia.setString(1, persona.getCedula());
+            sentencia.setString(2, persona.getNombre());
+            sentencia.setString(3, persona.getApellido());
+            sentencia.setInt(4, persona.getId());
+
+            return sentencia.executeUpdate() > 0;
+        }
     }
 }
