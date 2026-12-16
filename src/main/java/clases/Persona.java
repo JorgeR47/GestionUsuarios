@@ -2,28 +2,37 @@ package clases;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
-public class Persona extends Serializable {
+public class Persona implements Serializable {
 
+	private static final long serialVersionUID = 1L;
+	private Integer id;
 	private String cedula;
 	private String nombre;
 	private String apellido;
-	private static List<Persona> personas;
 
-	public Persona(String cedula, String nombre, String apellido) {
+	private static List<Persona> personas = null;
+
+	public Persona() {
+
+	}
+
+	public Persona(Integer id, String cedula, String nombre, String apellido) {
 		super();
+		this.id = id;
 		this.cedula = cedula;
 		this.nombre = nombre;
 		this.apellido = apellido;
 	}
 
-	public Persona() {
+	public Integer getId() {
+		return id;
 	}
 
-	@Override
-	public String toString() {
-		return "Persona [cedula=" + cedula + ", nombre=" + nombre + ", apellido=" + apellido + "]";
+	public void setId(Integer id) {
+		this.id = id;
 	}
 
 	public String getCedula() {
@@ -50,20 +59,28 @@ public class Persona extends Serializable {
 		this.apellido = apellido;
 	}
 
-	// CRUD PARA PERSONA
-	private static List<Persona> listar() {
-		if (personas == null) {
-			personas = new ArrayList<Persona>();
-			personas.add(new Persona(1, "12312313", "juAN", "PEREZ"));
-			personas.add(new Persona(3, "12312313", "Pedro", "PEREZ"));
-			personas.add(new Persona(2, "12312313", "maria", "PEREZ"));
-			personas.add(new Persona(4, "12312313", "marta", "PEREZ"));
-
-		}
-		return null;
+	@Override
+	public String toString() {
+		return "Persona [id=" + id + ", cedula=" + cedula + ", nombre=" + nombre + ", apellido=" + apellido + "]";
 	}
 
-	private static Persona getById(Integer id) {
+	// Operaciones CRUD
+
+	public static List<Persona> listar() {
+		
+		if (personas==null) {
+			
+			personas = new ArrayList<Persona>();
+			
+			personas.add(new Persona(1,  "12321231", "Juan", "Alcazar"));
+			personas.add(new Persona(2,  "12321231", "Pedro", "Cervantes"));
+			personas.add(new Persona(3,  "12321231", "Maria", "Aulesia"));
+		}
+		return personas;
+	}
+
+	public static Persona getById(Integer id) {
+		
 		for (Persona persona : listar()) {
 			if (persona.getId() == id) {
 				return persona;
@@ -72,24 +89,22 @@ public class Persona extends Serializable {
 		return null;
 	}
 
-	private static void update(Persona p) {
-		for (int i=0; i<listar().size();i++) {
+	public static void update(Persona p) {
+		for (int i = 0; i < listar().size(); i++) {
 			Persona actual = listar().get(i);
-		
 			if (actual.getId() == p.getId()) {
-				listar.set();
+				listar().set(i, p);
 			}
 		}
-		return null;
+	}
+
+	public static void crear(Persona p) {
 
 	}
 
-	private static void crear(Persona p) {
-
-	}
-
-	private static void eliminar(Persona p) {
-
+	public static void eliminar(Integer id) {
+		Persona p = Persona.getById(id);
+		personas.remove(p);
 	}
 
 }
