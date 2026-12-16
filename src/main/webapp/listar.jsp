@@ -40,8 +40,7 @@
 							<td>${p.apellido}</td>
 							<td class="acciones">
 								<a class="boton boton-secundario boton-chico" href="ActualizarPersona?id=${p.id}">Editar</a>
-								<a class="boton boton-peligro boton-chico" href="EliminarPersona?id=${p.id}"
-									onclick="return confirm('¿Eliminar esta persona?');">Eliminar</a>
+								<a class="boton boton-peligro boton-chico" href="EliminarPersona?id=${p.id}">Eliminar</a>
 							</td>
 						</tr>
 					</c:forEach>
