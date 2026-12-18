@@ -41,11 +41,11 @@ public class CrearPersona extends HttpServlet {
                         request.getContextPath() + "/listar"
                 );
             } else {
-                response.sendError(500, "No se pudo crear la persona");
+                response.sendError(500, "No se pudo crear el usuario");
             }
 
         } catch (SQLException e) {
-            throw new ServletException("Error al crear la persona", e);
+            throw new ServletException("Error al crear el usuario", e);
         }
 	}
 

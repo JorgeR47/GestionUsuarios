@@ -15,7 +15,7 @@
 
 	<main class="contenido contenido-angosto">
 		<div class="barra">
-			<h1>Editar persona</h1>
+			<h1>Editar usuario</h1>
 		</div>
 
 		<form class="formulario" method="POST" action="ActualizarPersona">

@@ -16,8 +16,8 @@
 
 	<main class="contenido">
 		<div class="barra">
-			<h1>Personas</h1>
-			<a class="boton" href="crear.jsp">Nueva persona</a>
+			<h1>Usuarios</h1>
+			<a class="boton" href="crear.jsp">Nuevo usuario</a>
 		</div>
 
 		<div class="tabla-contenedor">

@@ -39,7 +39,7 @@ public class ActualizarPersona extends HttpServlet {
 			request.getRequestDispatcher("actualizar.jsp").forward(request, response);
 
 		} catch (SQLException e) {
-			throw new ServletException("Error al buscar la persona en MySQL", e);
+			throw new ServletException("Error al buscar el usuario en MySQL", e);
 		}
 	}
 
@@ -63,7 +63,7 @@ public class ActualizarPersona extends HttpServlet {
 			response.sendRedirect("listar");
 
 		} catch (SQLException e) {
-			throw new ServletException("Error al actualizar la persona en MySQL", e);
+			throw new ServletException("Error al actualizar el usuario en MySQL", e);
 		}
 	}
 

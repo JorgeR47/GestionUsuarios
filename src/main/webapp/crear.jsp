@@ -15,7 +15,7 @@
 
 	<main class="contenido contenido-angosto">
 		<div class="barra">
-			<h1>Gestión de Usuarios - Registrar</h1>
+			<h1> Registrar Usuario</h1>
 		</div>
 
 		<form class="formulario" method="POST" action="CrearPersona">
