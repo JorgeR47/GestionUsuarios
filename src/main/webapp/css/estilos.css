@@ -215,6 +215,11 @@ a:focus-visible,
 	margin-top: 24px;
 }
 
+.error {
+    color: #b00020;
+    margin-bottom: 1rem;
+}
+
 /* 8. Pantallas pequeñas */
 @media (max-width: 600px) {
 	.contenido {

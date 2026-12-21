@@ -45,7 +45,7 @@ public class ActualizarPersona extends HttpServlet {
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
+		request.setCharacterEncoding("UTF-8"); // para uso de tildes, ñ
 		// 1. Obtengo los parámetros del formulario
 		Integer id = Integer.parseInt(request.getParameter("id"));
 		String cedula = request.getParameter("cedula");
@@ -55,8 +55,17 @@ public class ActualizarPersona extends HttpServlet {
 		Persona persona = new Persona(id, cedula, nombre, apellido);
 
 		try {
+
 			// 2. Hablo con el DAO para guardar en MySQL
 			PersonaDAO personaDAO = new PersonaDAO();
+
+			if (personaDAO.existeCedula(cedula, id)) {
+				request.setAttribute("error", "La cédula ya está registrada. Corríjala.");
+				request.setAttribute("persona", persona);
+				request.getRequestDispatcher("actualizar.jsp").forward(request, response);
+				return;
+			}
+
 			personaDAO.actualizar(persona);
 
 			// 3. Regreso a la lista

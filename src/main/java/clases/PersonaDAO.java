@@ -23,6 +23,9 @@ public class PersonaDAO {
 
     private static final String SQL_ELIMINAR =
             "DELETE FROM Persona WHERE id = ?";
+    
+    private static final String SQL_EXISTE_CEDULA =
+            "SELECT COUNT(*) FROM Persona WHERE cedula = ? AND id <> ?";
 
     public List<Persona> listar() throws SQLException {
         List<Persona> personas = new ArrayList<>();
@@ -99,6 +102,19 @@ public class PersonaDAO {
             sentencia.setInt(1, id);
 
             return sentencia.executeUpdate() > 0;
+        }
+    }
+    
+    public boolean existeCedula(String cedula, Integer idExcluir) throws SQLException {
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(SQL_EXISTE_CEDULA)) {
+
+            sentencia.setString(1, cedula);
+            sentencia.setInt(2, idExcluir == null ? 0 : idExcluir);
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                return resultado.next() && resultado.getInt(1) > 0;
+            }
         }
     }
     
